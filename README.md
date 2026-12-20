@@ -100,3 +100,16 @@ src/
 npm run build
 npm run preview
 ```
+
+## Run with Docker
+
+```bash
+docker build -t featureflagx-frontend .
+docker run -p 5173:80 featureflagx-frontend
+```
+
+Open `http://localhost:5173`. To point the containerized build at a live backend API (with `USE_MOCK = false` in `src/config.js`), pass `VITE_API_BASE_URL` at build time:
+
+```bash
+docker build --build-arg VITE_API_BASE_URL=https://your-api.com/api/v1 -t featureflagx-frontend .
+```
